@@ -26,8 +26,6 @@ class Person {
 
 class PersonsVC: UIViewController {
 
-    // MARK: UI
-    
     let nameField = UITextField()
     let ageField = UITextField()
     let genderSegment = UISegmentedControl(items: ["Male", "Female"])
@@ -106,8 +104,6 @@ class PersonsVC: UIViewController {
         tableView.dataSource = self
     }
     
-    // MARK: Action
-    
     @objc func addPerson() {
         guard let name = nameField.text, !name.isEmpty,
               let ageText = ageField.text, !ageText.isEmpty,
@@ -139,8 +135,6 @@ class PersonsVC: UIViewController {
     }
 }
 
-// MARK: TableView
-
 extension PersonsVC: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -156,8 +150,6 @@ extension PersonsVC: UITableViewDataSource {
         return cell
     }
 }
-
-// MARK: Padding
 
 extension UITextField {
     func setLeftPadding(_ amount: CGFloat) {
